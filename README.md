@@ -34,19 +34,40 @@ searches on the parameters that actually decide eligibility.
 
 ## Status
 
-- Working prototype built in Muse (paste-in intake simulating the email route,
-  AI profiling, missing-detail reply drafts, candidate database, vacancy
-  matching with ranked scores).
-- Next: connect a real recruitment mailbox for automatic intake, then move the
-  codebase into this repository.
+- Standalone runnable implementation in this repository (`app.py`, Python
+  standard library only — no dependencies to install): candidate intake
+  profiling, missing-detail reply drafts, SQLite candidate database, vacancy
+  matching with ranked scores, CLI and a small web UI.
+- Next: connect a real recruitment mailbox for automatic intake.
+
+## Run it
+
+Requires Python 3.10+ only.
+
+```bash
+python3 app.py demo                 # profile the sample candidate + match a vacancy
+python3 app.py serve --port 8000    # web UI at http://127.0.0.1:8000
+python3 app.py intake examples/sample_candidate_email.txt
+python3 app.py list
+python3 app.py vacancy --title "Senior Physiotherapist" \
+    --profession Physiotherapist --min-years 5 --specialty MSK \
+    --location Muscat --licence-country Oman --languages English,Arabic
+python3 app.py match 1
+python3 -m unittest discover -s tests -v
+```
+
+The database is a local SQLite file (`recruitment.db` by default, `--db` to
+change). The web UI also exposes a JSON API: `POST /api/intake`,
+`GET /api/candidates`, `POST /api/vacancies`, `POST /api/match`,
+`POST /api/candidates/status`.
 
 ## Roadmap
 
 - [ ] Dedicated recruitment mailbox intake (email + CV attachments)
 - [ ] CV parsing (PDF/DOCX) alongside email analysis
-- [ ] Candidate profile database with search and status pipeline
-- [ ] Vacancy posting with parameter-based ranked matching
-- [ ] Reply drafts that ask only for missing, relevant details
+- [x] Candidate profile database with search and status pipeline
+- [x] Vacancy posting with parameter-based ranked matching
+- [x] Reply drafts that ask only for missing, relevant details
 - [ ] Licence/DataFlow status tracking per candidate
 
 ## License
